@@ -21,9 +21,9 @@ lists change. Add `--dry-run` to preview either one.
 dotbot only prints changes and problems, so a quiet run means nothing needed doing.
 Pass `-v` to see every link it checked.
 
-If a link's target is already a regular file, or a symlink to somewhere else, the run
-stops. Pass `--force` to replace those files, or `--skip` to leave them alone and
-carry on.
+The installer refreshes stale symlinks. An existing regular file or directory causes
+a conflict. Pass `--force` to replace it, or `--skip` to preserve all existing paths,
+including broken symlinks. In a linked Git worktree, use `./install links --dry-run`.
 
 ## Adding a config
 

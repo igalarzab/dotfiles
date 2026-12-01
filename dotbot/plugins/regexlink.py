@@ -58,8 +58,10 @@ class RegexLink(Plugin):
                 template = options.pop("path")
             else:
                 template = value
-            if existing:
-                options[existing] = True
+            if existing == "skip":
+                options.update(skip=True, relink=False, force=False)
+            elif existing == "force":
+                options["force"] = True
 
             matches = self._match(pattern, template, candidates)
             if not matches:
