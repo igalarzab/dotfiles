@@ -1,11 +1,26 @@
 #!/bin/bash
 #
-# Removes all the sound tracks of the videos in the folder
+# Remove audio tracks from each video passed on the command line.
 #
 
 set -e
 
-for f in $1; do
-    ffmpeg -i "$f" -vcodec copy -an "2.$f"
-    mv "2.$f" "$f"
+if [[ $# -eq 0 ]]; then
+    echo "Usage: remove-video-sound <video> [...]" >&2
+    exit 2
+fi
+
+remove_sound() (
+    video=$1
+    [[ "$video" = /* ]] || video="./$video"
+    temp_dir=$(mktemp -d "$(dirname "$video")/.remove-video-sound.XXXXXXXX")
+    output="$temp_dir/${video##*/}"
+    trap 'rm -f "$output"; rmdir "$temp_dir"' EXIT
+
+    ffmpeg -i "$video" -vcodec copy -an "$output"
+    mv "$output" "$video"
+)
+
+for video in "$@"; do
+    remove_sound "$video"
 done

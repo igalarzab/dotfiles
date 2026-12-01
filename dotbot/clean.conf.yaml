@@ -1,0 +1,2 @@
+# Clean broken repository links before linking, unless --skip preserves them.
+- clean: ["~", "~/.config", "~/.codex", "~/.claude"]
