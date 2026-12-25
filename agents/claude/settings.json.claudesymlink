@@ -17,6 +17,7 @@
       }
     ]
   },
+  "cleanupPeriodDays": 365,
   "theme": "auto",
   "tui": "fullscreen",
   "permissions": {
