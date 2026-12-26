@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ship PR"
+  short_description: "Prove, file, babysit, and merge a PR unattended"
+policy:
+  allow_implicit_invocation: false

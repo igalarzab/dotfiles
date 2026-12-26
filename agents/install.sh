@@ -46,3 +46,15 @@ for skill_file in "$SCRIPT_DIR"/skills/*/SKILL.md; do
   link_skill "$skill_dir" "$shared_skill"
   link_skill "$shared_skill" "$HOME/.claude/skills/$skill_name"
 done
+
+for link in "$HOME/.agents/skills/"* "$HOME/.claude/skills/"*; do
+  [[ -L "$link" && ! -e "$link" ]] || continue
+
+  skill_name="${link##*/}"
+  target="$(readlink "$link")"
+  case "$target" in
+    "$SCRIPT_DIR/skills/$skill_name"|"$HOME/.agents/skills/$skill_name"|"../../.agents/skills/$skill_name")
+      unlink "$link"
+      ;;
+  esac
+done

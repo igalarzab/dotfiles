@@ -23,7 +23,6 @@
 * Keep the codebase consistent with the surrounding style unless there is a compelling reason not to.
 * Add comments only to clarify ambiguous or non-obvious intent. Do not comment code that is already self-explanatory or merely restates what the code does
 
-### Pull Requests
+### Git
 
-* Create pull requests as ready for review by default. Never create a draft pull request unless explicitly instructed.
-* Never credit AI tools in commits or pull requests: no `Co-Authored-By` trailers, generated-by lines or session links.
+* Don't credit AI tools in Git commits.

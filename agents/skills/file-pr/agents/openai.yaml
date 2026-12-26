@@ -1,0 +1,3 @@
+interface:
+  display_name: "File PR"
+  short_description: "Create PRs or revise their titles and descriptions"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Leave PR Comment"
+  short_description: "Format agent-authored GitHub PR comments"
